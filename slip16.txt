@@ -1,0 +1,67 @@
+Q.1) Recipe Book using Node.js
+// server.js
+
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, {"Content-Type":"text/html"});
+
+    res.write(`
+
+        <html>
+
+        <body>
+
+            <h1>Recipe Book</h1>
+
+            <h2>Recipes</h2>
+
+            <ul>
+                <li>Pizza</li>
+                <li>Burger</li>
+                <li>Pasta</li>
+                <li>Sandwich</li>
+            </ul>
+
+        </body>
+
+        </html>
+
+    `);
+
+    res.end();
+
+});
+
+server.listen(3000, () => {
+
+    console.log("Server running at http://localhost:3000");
+
+});
+Q.2) Event-Driven Application (main.js)
+// main.js
+
+const events = require("events");
+
+const eventEmitter = new events.EventEmitter();
+
+// Callback Function
+const myEventHandler = function() {
+
+    console.log("Event Triggered Successfully!");
+
+};
+
+// Register Event
+eventEmitter.on("myEvent", myEventHandler);
+
+// Main Loop
+setInterval(() => {
+
+    console.log("Listening for Event...");
+
+    eventEmitter.emit("myEvent");
+
+}, 3000);
+-------------------------- Slip 16 --------------------

@@ -1,0 +1,251 @@
+# Q.1) Using Node.js create an eLearning System
+
+## `server.js`
+
+
+// server.js
+
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, { "Content-Type": "text/html" });
+
+    res.write(`
+        <html>
+        <head>
+            <title>eLearning System</title>
+
+            <style>
+                body{
+                    font-family: Arial;
+                    background-color: #f2f2f2;
+                    padding: 20px;
+                }
+
+                .container{
+                    background: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                }
+
+                h1{
+                    color: blue;
+                }
+
+                ul{
+                    line-height: 2;
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="container">
+
+                <h1>Welcome to eLearning System</h1>
+
+                <h2>Available Courses</h2>
+
+                <ul>
+                    <li>Full Stack Development</li>
+                    <li>Node.js</li>
+                    <li>AngularJS</li>
+                    <li>Java Programming</li>
+                    <li>Python Programming</li>
+                </ul>
+
+                <h2>Features</h2>
+
+                <ul>
+                    <li>Online Learning</li>
+                    <li>Video Lectures</li>
+                    <li>Assignments</li>
+                    <li>Online Exams</li>
+                </ul>
+
+            </div>
+
+        </body>
+        </html>
+    `);
+
+    res.end();
+});
+
+server.listen(3000, () => {
+    console.log("Server running at http://localhost:3000");
+});
+
+
+---
+
+## Run Program
+
+```bash
+node server.js
+```
+
+Open browser:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Q.2) AngularJS Student Registration Form Validation with Greeting Message using AJAX
+
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+    <title>Student Registration Form</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        form{
+            width: 350px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+
+        .error{
+            color: red;
+        }
+
+        .success{
+            color: green;
+        }
+
+    </style>
+
+</head>
+
+<body ng-controller="myController">
+
+    <h2>Student Registration Form</h2>
+
+    <!-- Greeting Message -->
+
+    <h3 ng-show="hour < 12">Good Morning</h3>
+
+    <h3 ng-show="hour >= 12 && hour < 17">Good Afternoon</h3>
+
+    <h3 ng-show="hour >= 17">Good Evening</h3>
+
+    <form name="studentForm" ng-submit="submitForm()">
+
+        <label>First Name:</label>
+
+        <input type="text"
+               name="fname"
+               ng-model="student.fname"
+               ng-pattern="/^[A-Za-z]+$/"
+               required>
+
+        <span class="error"
+              ng-show="studentForm.fname.$error.pattern">
+              Only alphabets allowed
+        </span>
+
+        <br><br>
+
+        <label>Last Name:</label>
+
+        <input type="text"
+               name="lname"
+               ng-model="student.lname"
+               ng-pattern="/^[A-Za-z]+$/"
+               required>
+
+        <span class="error"
+              ng-show="studentForm.lname.$error.pattern">
+              Only alphabets allowed
+        </span>
+
+        <br><br>
+
+        <label>Age:</label>
+
+        <input type="number"
+               name="age"
+               ng-model="student.age"
+               min="18"
+               max="50"
+               required>
+
+        <span class="error"
+              ng-show="student.age < 18 || student.age > 50">
+              Age should be between 18 to 50
+        </span>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <h3 class="success">{{message}}</h3>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope, $http) {
+
+    // Current Hour for Greeting Message
+    var date = new Date();
+    $scope.hour = date.getHours();
+
+    $scope.student = {};
+
+    $scope.submitForm = function() {
+
+        if ($scope.studentForm.$valid &&
+            $scope.student.age >= 18 &&
+            $scope.student.age <= 50) {
+
+            // AJAX Request
+            $http({
+                method: "POST",
+                url: "https://jsonplaceholder.typicode.com/posts",
+                data: $scope.student
+            }).then(function(response) {
+
+                $scope.message = "Registration Successful";
+
+            }, function(error) {
+
+                $scope.message = "Error in Registration";
+
+            });
+        }
+    };
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+# Q.1) AngularJS Program using ng-click Directive to Display Alert Message
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+    <title>ng-click Example</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        button{
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+    </style>
+
+</head>
+
+<body ng-controller="myController">
+
+    <h2>AngularJS ng-click Example</h2>
+
+    <button ng-click="showMessage()">
+        Click Here
+    </button>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope) {
+
+    $scope.showMessage = function() {
+
+        alert("Button Clicked Successfully!");
+
+    };
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+---
+
+# Q.2) Node.js File to Open Requested File and Return Content to Client with 404 Error Handling
+
+## server.js
+
+
+// server.js
+
+const http = require("http");
+const fs = require("fs");
+const url = require("url");
+
+const server = http.createServer((req, res) => {
+
+    // Parse URL
+    const q = url.parse(req.url, true);
+
+    // Get file name from URL
+    let filename = "." + q.pathname;
+
+    // Default file
+    if (filename === "./") {
+        filename = "./index.html";
+    }
+
+    // Read file
+    fs.readFile(filename, function(err, data) {
+
+        if (err) {
+
+            // 404 Error
+            res.writeHead(404, { "Content-Type": "text/html" });
+
+            res.write("<h1>404 File Not Found</h1>");
+
+            return res.end();
+        }
+
+        // Success
+        res.writeHead(200, { "Content-Type": "text/html" });
+
+        res.write(data);
+
+        return res.end();
+
+    });
+
+});
+
+server.listen(3000, () => {
+
+    console.log("Server running at http://localhost:3000");
+
+});
+
+
+---
+
+# Create `index.html`
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Home Page</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Node.js Server</h1>
+
+    <p>This content is loaded from index.html file.</p>
+
+</body>
+
+</html>
+
+
+---
+
+# Run Program
+
+
+node server.js
+
+
+Open browser:
+
+
+http://localhost:3000
+
+
+If file exists → Content will display.
+
+If file does not exist → 404 File Not Found error will display.

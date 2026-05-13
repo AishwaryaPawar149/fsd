@@ -1,0 +1,52 @@
+Q.1) Node.js Create Movie Database and Table in MySQL
+// movie.js
+
+const mysql = require("mysql");
+
+const con = mysql.createConnection({
+
+    host: "localhost",
+    user: "root",
+    password: ""
+
+});
+
+con.connect(function(err) {
+
+    if(err) throw err;
+
+    console.log("Connected!");
+
+    // Create Database
+    con.query("CREATE DATABASE movieDB", function(err, result) {
+
+        if(err) throw err;
+
+        console.log("Database Created");
+
+    });
+
+});
+Q.2) Transfer File as Attachment using Express.js
+// app.js
+
+const express = require("express");
+
+const path = require("path");
+
+const app = express();
+
+app.get("/download", (req, res) => {
+
+    const file = path.join(__dirname, "sample.txt");
+
+    res.download(file);
+
+});
+
+app.listen(3000, () => {
+
+    console.log("Server running at http://localhost:3000");
+
+});
+-------------------------- Slip 21 --------------------

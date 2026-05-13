@@ -1,0 +1,168 @@
+Q.1) Login Form Validation using Regular Expression
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form Validation</title>
+    <style>
+        body{
+            font-family: Arial;
+            margin: 40px;
+        }
+        form{
+            width: 300px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        button{
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Login Form</h2>
+
+<form onsubmit="return validateLogin()">
+    
+    <label>Email ID:</label>
+    <input type="text" id="email">
+
+    <label>Password:</label>
+    <input type="password" id="password">
+
+    <button type="submit">Login</button>
+
+</form>
+
+<script>
+
+function validateLogin()
+{
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    // Regular Expression for Email
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Password must contain:
+    // Minimum 8 characters,
+    // 1 uppercase, 1 lowercase, 1 number
+    var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if(!emailPattern.test(email))
+    {
+        alert("Invalid Email ID");
+        return false;
+    }
+
+    if(!passwordPattern.test(password))
+    {
+        alert("Password must contain minimum 8 characters, one uppercase letter, one lowercase letter and one number");
+        return false;
+    }
+
+    alert("Login Successful");
+    return true;
+}
+
+</script>
+
+</body>
+</html>
+
+
+Q.2) Student Registration Form Validation
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        form{
+            width: 350px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    <label>First Name:</label>
+    <input type="text" id="fname">
+
+    <label>Last Name:</label>
+    <input type="text" id="lname">
+
+    <label>Age:</label>
+    <input type="number" id="age">
+
+    <button type="submit">Register</button>
+
+</form>
+
+<script>
+
+function validateForm()
+{
+    var fname = document.getElementById("fname").value;
+    var lname = document.getElementById("lname").value;
+    var age = document.getElementById("age").value;
+
+    // Only alphabets allowed
+    var namePattern = /^[A-Za-z]+$/;
+
+    if(!namePattern.test(fname))
+    {
+        alert("First Name should contain only alphabets");
+        return false;
+    }
+
+    if(!namePattern.test(lname))
+    {
+        alert("Last Name should contain only alphabets");
+        return false;
+    }
+
+    if(age < 18 || age > 50)
+    {
+        alert("Age should be between 18 and 50");
+        return false;
+    }
+
+    alert("Registration Successful");
+    return true;
+}
+
+</script>
+
+</body>
+</html>

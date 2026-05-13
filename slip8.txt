@@ -1,0 +1,100 @@
+Q.1) Simple Web Server using Node.js
+// server.js
+
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, {"Content-Type":"text/html"});
+
+    res.write("<h1>Welcome to Simple Web Server</h1>");
+
+    res.end();
+
+});
+
+server.listen(3000, () => {
+
+    console.log("Server running at http://localhost:3000");
+
+});
+Run Program
+node server.js
+Q.2) AngularJS Display 10 Student Details using ng-repeat
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+    <title>Student Table</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+
+        table{
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body ng-controller="myController">
+
+    <h2>Student Details</h2>
+
+    <table>
+
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>City</th>
+        </tr>
+
+        <tr ng-repeat="s in students">
+
+            <td>{{s.roll}}</td>
+            <td>{{s.name}}</td>
+            <td>{{s.city}}</td>
+
+        </tr>
+
+    </table>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope) {
+
+    $scope.students = [
+
+        {roll:1, name:"Amit", city:"Pune"},
+        {roll:2, name:"Rahul", city:"Mumbai"},
+        {roll:3, name:"Sneha", city:"Nashik"},
+        {roll:4, name:"Priya", city:"Aurangabad"},
+        {roll:5, name:"Kiran", city:"Nagpur"},
+        {roll:6, name:"Neha", city:"Satara"},
+        {roll:7, name:"Rohit", city:"Kolhapur"},
+        {roll:8, name:"Anjali", city:"Solapur"},
+        {roll:9, name:"Pooja", city:"Jalgaon"},
+        {roll:10, name:"Vikas", city:"Ahmednagar"}
+
+    ];
+
+});
+
+</script>
+
+</body>
+
+</html>
+-------------------------- Slip 8 --------------------

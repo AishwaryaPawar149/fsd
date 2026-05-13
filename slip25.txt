@@ -1,0 +1,55 @@
+Q.1) AngularJS Application to Show Current Web Page Location
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>Current Web Page Location</h2>
+
+<h3>{{currentURL}}</h3>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope, $location) {
+
+    $scope.currentURL = $location.absUrl();
+
+});
+
+</script>
+
+</body>
+
+</html>
+Q.2) Event-Driven Application
+// main.js
+
+const events = require("events");
+
+const eventEmitter = new events.EventEmitter();
+
+const myEventHandler = function() {
+
+    console.log("Event Triggered Successfully!");
+
+};
+
+eventEmitter.on("myEvent", myEventHandler);
+
+setInterval(() => {
+
+    console.log("Listening for Event...");
+
+    eventEmitter.emit("myEvent");
+
+}, 3000);
+
+slip 25

@@ -1,0 +1,65 @@
+Q.1) AngularJS Application to Show Current Date and Time using Interval Service
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+    <title>Date and Time</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+    <h2>Current Date and Time</h2>
+
+    <h3>{{currentTime}}</h3>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope, $interval) {
+
+    $interval(function() {
+
+        $scope.currentTime = new Date();
+
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+
+</html>
+Q.2) Node.js Event-Driven Application (main.js)
+// main.js
+
+const events = require("events");
+
+// Create EventEmitter Object
+const eventEmitter = new events.EventEmitter();
+
+// Callback Function
+const myEventHandler = function() {
+
+    console.log("Event Triggered Successfully!");
+
+};
+
+// Register Event and Callback
+eventEmitter.on("myEvent", myEventHandler);
+
+// Main Loop Trigger Event
+setInterval(() => {
+
+    console.log("Listening for Event...");
+    
+    eventEmitter.emit("myEvent");
+
+}, 3000);
+Run Program
+node main.js

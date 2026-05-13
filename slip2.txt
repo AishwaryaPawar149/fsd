@@ -1,0 +1,116 @@
+Q.1) Node.js Program to Reverse String "Full Stack!"
+// reverse.js
+
+const str = "Full Stack!";
+
+// Split string into array,
+// reverse array,
+// join back into string
+const reverseString = str.split("").reverse().join("");
+
+console.log("Original String: " + str);
+console.log("Reversed String: " + reverseString);
+
+
+Q.2) Node.js Web Page to Read Two File Names and Append First File Content into Second File
+Step 1: Create server.js
+// server.js
+
+const http = require("http");
+const fs = require("fs");
+const querystring = require("querystring");
+
+const server = http.createServer((req, res) => {
+
+    if (req.method === "GET") {
+
+        res.writeHead(200, { "Content-Type": "text/html" });
+
+        res.write(`
+            <html>
+            <head>
+                <title>Append File Content</title>
+            </head>
+            <body>
+
+                <h2>Append File Content</h2>
+
+                <form method="POST">
+
+                    Enter First File Name:
+                    <input type="text" name="file1"><br><br>
+
+                    Enter Second File Name:
+                    <input type="text" name="file2"><br><br>
+
+                    <input type="submit" value="Append Content">
+
+                </form>
+
+            </body>
+            </html>
+        `);
+
+        res.end();
+    }
+
+    else if (req.method === "POST") {
+
+        let body = "";
+
+        req.on("data", chunk => {
+            body += chunk;
+        });
+
+        req.on("end", () => {
+
+            const data = querystring.parse(body);
+
+            const file1 = data.file1;
+            const file2 = data.file2;
+
+            // Read content of first file
+            fs.readFile(file1, "utf8", (err, content) => {
+
+                if (err) {
+                    res.end("Error reading first file");
+                    return;
+                }
+
+                // Append content into second file
+                fs.appendFile(file2, content, (err) => {
+
+                    if (err) {
+                        res.end("Error appending content");
+                        return;
+                    }
+
+                    res.end("Content appended successfully!");
+                });
+            });
+        });
+    }
+
+});
+
+server.listen(3000, () => {
+    console.log("Server running at http://localhost:3000");
+});
+Step 2: Create Sample Files
+file1.txt
+Hello from First File.
+file2.txt
+Second File Content.
+Step 3: Run Program
+node server.js
+
+Open browser:
+
+http://localhost:3000
+
+Enter:
+
+First File Name → file1.txt
+Second File Name → file2.txt
+
+After submission, content of first file will be appended into second file.

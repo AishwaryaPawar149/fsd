@@ -1,0 +1,132 @@
+Q.1) AngularJS SPA using ng-view for M.Sc(CS) Sem-II Subjects
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<title>SPA using ng-view</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+</head>
+
+<body>
+
+<h2>M.Sc(CS) Semester-II Subjects</h2>
+
+<a href="#!fullstack">Full Stack</a> |
+<a href="#!java">Java</a> |
+<a href="#!python">Python</a>
+
+<div ng-view></div>
+
+<script>
+
+var app = angular.module("myApp", ["ngRoute"]);
+
+app.config(function($routeProvider) {
+
+    $routeProvider
+
+    .when("/fullstack", {
+
+        template: "<h3>Full Stack Development Syllabus</h3>"
+
+    })
+
+    .when("/java", {
+
+        template: "<h3>Java Programming Syllabus</h3>"
+
+    })
+
+    .when("/python", {
+
+        template: "<h3>Python Programming Syllabus</h3>"
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
+Q.2) Display 10 Student Details using ng-repeat
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+
+table{
+    border-collapse: collapse;
+    width: 60%;
+}
+
+th, td{
+    border: 1px solid black;
+    padding: 10px;
+}
+
+</style>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>Student Details</h2>
+
+<table>
+
+<tr>
+    <th>Roll No</th>
+    <th>Name</th>
+    <th>City</th>
+</tr>
+
+<tr ng-repeat="s in students">
+
+    <td>{{s.roll}}</td>
+    <td>{{s.name}}</td>
+    <td>{{s.city}}</td>
+
+</tr>
+
+</table>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.controller("myController", function($scope) {
+
+$scope.students = [
+
+{roll:1,name:"Amit",city:"Pune"},
+{roll:2,name:"Rahul",city:"Mumbai"},
+{roll:3,name:"Sneha",city:"Nashik"},
+{roll:4,name:"Neha",city:"Nagpur"},
+{roll:5,name:"Pooja",city:"Satara"},
+{roll:6,name:"Rohit",city:"Kolhapur"},
+{roll:7,name:"Kiran",city:"Solapur"},
+{roll:8,name:"Anjali",city:"Jalgaon"},
+{roll:9,name:"Vikas",city:"Aurangabad"},
+{roll:10,name:"Priya",city:"Ahmednagar"}
+
+];
+
+});
+
+</script>
+
+</body>
+
+</html>
+-------------------------- Slip 17 --------------------

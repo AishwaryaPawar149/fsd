@@ -1,0 +1,96 @@
+Q.1) Simple Web Server using Node.js
+// server.js
+
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, {"Content-Type":"text/html"});
+
+    res.write("<h1>Welcome to Simple Web Server</h1>");
+
+    res.end();
+
+});
+
+server.listen(3000, () => {
+
+    console.log("Server running at http://localhost:3000");
+
+});
+Q.2) Employee Registration Form Validation using JavaScript
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Employee Registration Form</title>
+
+</head>
+
+<body>
+
+<h2>Employee Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Employee Name:
+    <input type="text" id="ename"><br><br>
+
+    DOB:
+    <input type="date" id="dob"><br><br>
+
+    Joining Date:
+    <input type="date" id="joining"><br><br>
+
+    Salary:
+    <input type="number" id="salary"><br><br>
+
+    <input type="submit" value="Register">
+
+</form>
+
+<script>
+
+function validateForm()
+{
+    var dob = new Date(document.getElementById("dob").value);
+
+    var joining = new Date(document.getElementById("joining").value);
+
+    var salary = document.getElementById("salary").value;
+
+    var today = new Date();
+
+    // DOB Validation
+    if(dob >= today)
+    {
+        alert("DOB should be less than current date");
+        return false;
+    }
+
+    // Joining Date Validation
+    if(joining < dob)
+    {
+        alert("Joining date should be after DOB");
+        return false;
+    }
+
+    // Salary Validation
+    if(salary <= 0)
+    {
+        alert("Salary should be greater than 0");
+        return false;
+    }
+
+    alert("Employee Registered Successfully");
+
+    return true;
+}
+
+</script>
+
+</body>
+
+</html>
+-------------------------- Slip 14 --------------------
